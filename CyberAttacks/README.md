@@ -11,7 +11,7 @@ __Not in detail, just what you need to know, really.__
 
 ---
 
-**1. SSRF**
+**1. SSRF (3 Types)**
 
 **2. IDOR**
 
@@ -35,8 +35,11 @@ __Not in detail, just what you need to know, really.__
 
 **12. Botnets**
 
-**13.Web Application Threats**
+**13. Web Application Threats**
 
+**14. Remote Code Execution (RCE)**
+
+**15. Local/Remote File Inclusion (LFI/RFI)**
 
 ---
 
