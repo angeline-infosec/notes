@@ -56,6 +56,19 @@ Capital One, 2019. An attacker used SSRF against a misconfigured web application
 
 **MITRE ATT&CK:** T1190 (Exploit Public-Facing Application), T1552.005 (Cloud Instance Metadata API)
 
+The three main types of request forgery are **Cross-Site Request Forgery (CSRF)**, **Server-Side Request Forgery (SSRF)**, and **Client-Side Request Forgery**
+
+
+| Type | Where Request Originates | What Trust Is Abused | Primary Risk |
+| :--- | :--- | :--- | :--- |
+| **CSRF (Cross-Site)** | Victim's browser (triggered by a malicious site) | Victim's active session cookies or credentials | Unauthorized account actions (e.g., changing email, transferring funds) |
+| **SSRF (Server-Side)** | Vulnerable backend server | Server's network position and internal permissions | Accessing internal networks, cloud metadata, or private APIs |
+| **Client-Side Request Forgery** | Victim's browser (via vulnerable frontend JS) | Same-origin privilege of the trusted web app's scripts | Bypassing CSRF protections or chaining into XSS |
+
+• **Cross-Site Request Forgery (CSRF)**: An attack where a malicious website tricks a victim's browser into sending an unwanted, authenticated request to a trusted site where the user is already logged in. Because browsers automatically attach session cookies, the trusted server executes unauthorized actions (such as changing passwords or transferring funds) as if the user intended them.
+• **Server-Side Request Forgery (SSRF)**: A vulnerability where an attacker manipulates a backend server into making HTTP requests to unintended destinations. By abusing the server's trusted network position, attackers can bypass firewalls to reach internal admin panels, private APIs, or sensitive cloud metadata endpoints.
+• **Client-Side Request Forgery**: A flaw in frontend JavaScript where untrusted user input (such as a URL query parameter) directly controls the destination or parameters of an outgoing browser request (fetch() or XMLHttpRequest). Because the request originates from the trusted application's own scripts, it carries valid same-origin privileges and can bypass standard CSRF defenses or chain into Cross-Site Scripting (XSS).
+
 ## 2. IDOR (Insecure Direct Object Reference)
 
 IDOR happens when an application exposes a direct reference to an object (a record, file, or database key) and doesn't check whether the requesting user is allowed to access that specific object. It falls under Broken Access Control, which is #1 in the OWASP Top 10. In the OWASP API Top 10 it appears as BOLA (Broken Object Level Authorization).
